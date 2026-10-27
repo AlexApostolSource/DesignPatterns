@@ -10,31 +10,7 @@ struct NetworkRequestHandlerDemoView: View {
 	private let factory = NetworkRequestHandlerFactory()
 
 	var body: some View {
-		Form {
-			Section(header: Text("Parámetros de la petición")) {
-				Toggle("Conectividad", isOn: $hasNetwork)
-				Toggle("Payload válido", isOn: $isPayloadValid)
-				Toggle("Respuesta en caché", isOn: $isCached)
-				HStack {
-					Text("Token")
-					Spacer()
-					TextField("Opcional", text: $token)
-						.multilineTextAlignment(.trailing)
-						.textInputAutocapitalization(.never)
-						.disableAutocorrection(true)
-						.frame(minWidth: 120)
-				}
-			}
-
-			Section(footer: Text("Los logs del procesamiento se muestran en la consola.")) {
-				Button {
-					runChain()
-				} label: {
-					Text("Ejecutar cadena")
-						.frame(maxWidth: .infinity)
-				}
-			}
-		}
+		
 	}
 
 	private func runChain() {

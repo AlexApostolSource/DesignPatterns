@@ -14,20 +14,20 @@ struct PokemonListBadView: View {
 
 	var body: some View {
 		List(viewModel.pokemons) { pokemon in
-			Button {
-				Task {
-					await viewModel.detail(nameOrId: pokemon.name)
-				}
-			} label: {
-				HStack {
-					VStack {
-						Kata4Factory.makeViewSpriteView(pokemonID: pokemon.urlID ?? "")
-					}
-					.frame(width: 60, height: 60)
-
-					Text(pokemon.name)
-				}
-			}
+//			Button {
+//				Task {
+//					await viewModel.detail(nameOrId: pokemon.name)
+//				}
+//			} label: {
+//				HStack {
+//					VStack {
+//						Kata4Factory.makeViewSpriteView(pokemonID: pokemon.urlID ?? "")
+//					}
+//					.frame(width: 60, height: 60)
+//
+//					Text(pokemon.name)
+//				}
+//			}
 		}
 		.onScrollGeometryChange(for: Bool.self, of: { geometry in
 			let contentHeight = geometry.contentSize.height

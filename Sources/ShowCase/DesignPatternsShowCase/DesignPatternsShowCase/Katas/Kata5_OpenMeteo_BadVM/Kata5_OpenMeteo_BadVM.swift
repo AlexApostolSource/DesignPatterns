@@ -55,14 +55,11 @@ struct WeatherBadView: View {
 					systemImage: "exclamationmark.triangle",
 					description: Text("CannotLoadData")
 				)
-				Button("Retry") {
-					// Task allows bridging synchronous button action to async context
-					Task {
-						await vm.load(lat: 40.4168, lon: -3.7038)
-					}
-
-				}
-				.buttonStyle(.borderedProminent)
+//				Button("Retry") {
+//					Task {
+//						await vm.load(lat: 40.4168, lon: -3.7038)
+//					}
+//				}.buttonStyle(.borderedProminent)
 			}
 		}.task {
 			if case .void = vm.currentState {
