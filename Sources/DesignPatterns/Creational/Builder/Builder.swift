@@ -75,9 +75,10 @@ struct HouseDirector {
     }
 
     func constructHouse() -> House {
-        return builder.buildDoors(doors: 2)
+        // El tejado va primero: el builder no permite poner puertas sin él.
+        return builder.buildRoof()
+            .buildDoors(doors: 2)
             .buildWindows()
-            .buildRoof()
             .buildGarage()
             .getResult()
     }

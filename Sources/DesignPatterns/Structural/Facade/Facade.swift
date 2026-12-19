@@ -34,7 +34,7 @@ final actor AppStateManager: AppLoader {
     }
 
     func startLoadingIfNeeded() async {
-        guard state == .loading else { return }
+        guard state == .notLoaded || state == .errorLoading else { return }
         self.state = .loading
         do {
             try await interactor.loadApp()
